@@ -41,7 +41,10 @@ public class FormMain : Form
 
         // ---- menu sesuai hak akses (ranah role) ----
         Tambah("Dashboard", () => new FormDashboard());
-
+        if (Sesi.Ada(RoleNama.Depan))
+        {
+            Tambah("Form Pesanan", () => new FormPesanan());
+        }
         var keluar = MenuTombol("Logout");
         keluar.BackColor = Color.FromArgb(120, 40, 30);
         keluar.Margin = new Padding(0, 30, 0, 0);
