@@ -49,7 +49,6 @@ public class FormMain : Form
         {
             Tambah("Form Processing", () => new FormProcessing());
             Tambah("Form Stok", () => new FormStok());
-            Tambah("Print Volume Report", () => new FormPrintVolume());
         }
 
         var keluar = MenuTombol("Logout");
