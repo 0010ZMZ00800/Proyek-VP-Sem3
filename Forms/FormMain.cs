@@ -45,6 +45,18 @@ public class FormMain : Form
         {
             Tambah("Form Pesanan", () => new FormPesanan());
         }
+        if (Sesi.Ada(RoleNama.Belakang))
+        {
+            Tambah("Form Processing", () => new FormProcessing());
+            Tambah("Form Stok", () => new FormStok());
+            Tambah("Print Volume Report", () => new FormPrintVolume());
+        }
+        if (Sesi.Ada(RoleNama.Kasir))
+        {
+            Tambah("Form Pembayaran", () => new FormPembayaran());
+            Tambah("Sales Report", () => new FormSalesReport());
+        }
+
         var keluar = MenuTombol("Logout");
         keluar.BackColor = Color.FromArgb(120, 40, 30);
         keluar.Margin = new Padding(0, 30, 0, 0);
