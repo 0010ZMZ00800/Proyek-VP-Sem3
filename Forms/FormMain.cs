@@ -50,6 +50,10 @@ public class FormMain : Form
             Tambah("Form Processing", () => new FormProcessing());
             Tambah("Form Stok", () => new FormStok());
         }
+        if (Sesi.Ada(RoleNama.Kasir))
+        {
+            Tambah("Form Pembayaran", () => new FormPembayaran());
+        }
 
         var keluar = MenuTombol("Logout");
         keluar.BackColor = Color.FromArgb(120, 40, 30);
